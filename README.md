@@ -32,8 +32,8 @@ Run `npm run build` before `capture` and `check`. The first capture also needs `
 | Live today (2026) | Planned (2027-2034 roadmap) |
 | --- | --- |
 | Web3 Outpost on Ethereum | Web4 Synchronized States on their own Layer-1 network |
-| Accounts and non-transferable badges | Energy, a tradeable currency with a fixed 100% supply |
-| Early communities and SPEC feedback votes | 9 Value Functions, the rule modules for communities |
+| Accounts and badges (non-transferable by default) | Energy, a tradeable currency with a fixed 100% supply |
+| Early communities | 9 Value Functions, the rule modules for communities |
 
 ## Sources
 

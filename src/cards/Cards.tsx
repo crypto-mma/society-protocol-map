@@ -10,6 +10,7 @@ import {
   MEMBER_NAMES,
   PRIMARY_SOURCES,
   PROBLEM,
+  SOURCES_SLIDE,
   SPLIT,
 } from '../content'
 import { ACTIONS, MEMBERS, START, applyAction, changeBetween, type Action } from '../lib/energy'
@@ -60,8 +61,15 @@ function Cover() {
       <p className="mt-10 text-[46px] leading-[1.3] font-medium">
         {DEFINITION.lead} <span className="text-soft">{DEFINITION.tail}</span>
       </p>
+      <p className="mt-7 border-l-[6px] border-dashed border-next pl-6 text-[32px] leading-[1.35] font-semibold text-next">
+        {DEFINITION.slideNote.split(/(?<=\.) /).map((sentence) => (
+          <span key={sentence} className="block">
+            {sentence}{' '}
+          </span>
+        ))}
+      </p>
       <div className="mt-auto flex justify-center">
-        <RecordDiagram mode="shared" className="w-full" />
+        <RecordDiagram mode="shared" className="w-[900px]" />
       </div>
     </Slide>
   )
@@ -99,10 +107,10 @@ function LiveCard() {
     <Slide n={3} className="bg-live-tint">
       <p className="text-[34px] font-bold tracking-[0.04em] text-live">{SPLIT.live.label}</p>
       <h2 className={`${TITLE} mt-4 text-[92px]`}>You can use the Web3 Outpost now</h2>
-      <OutpostDiagram className="mt-14 w-full" />
+      <OutpostDiagram className="mt-11 w-full" />
       <ul className="mt-auto divide-y-2 divide-[#b9e0d6] border-t-2 border-[#b9e0d6]">
         {SPLIT.live.items.map(([name, detail]) => (
-          <li key={name} className="py-6">
+          <li key={name} className="py-5">
             <p className="text-[42px] font-bold tracking-[-0.01em]">{name}</p>
             <p className="mt-1 text-[34px] leading-[1.3] text-soft">{detail}</p>
           </li>
@@ -178,10 +186,8 @@ function EnergyCard() {
     <Slide n={5}>
       <p className="text-[34px] font-bold tracking-[0.04em] text-next">PLANNED WEB4 CONCEPT</p>
       <h2 className={`${TITLE} mt-4 text-[74px]`}>{ENERGY.title}</h2>
-      <p className="mt-6 text-[34px] leading-[1.35] text-soft">
-        Three made-up members start at 34, 33, and 33. Each example starts from there.
-      </p>
-      <ul className="mt-9 flex flex-1 flex-col gap-6">
+      <p className="mt-5 text-[31px] leading-[1.35] text-balance text-soft">{ENERGY.slideMadeUp}</p>
+      <ul className="mt-7 flex flex-1 flex-col gap-5">
         {ACTIONS.map((action) => (
           <li
             key={action}
@@ -203,19 +209,17 @@ function EnergyCard() {
 function SourcesCard() {
   return (
     <Slide n={6}>
-      <h2 className={`${TITLE} text-[104px]`}>Try it. Then check it yourself.</h2>
-      <p className="mt-8 text-[42px] leading-[1.3] font-medium">
-        The interactive version has three Energy buttons to press. Its link is in this post.
-      </p>
+      <h2 className={`${TITLE} text-[104px]`}>{SOURCES_SLIDE.title}</h2>
+      <p className="mt-8 text-[42px] leading-[1.3] font-medium text-balance">{SOURCES_SLIDE.sub}</p>
       <ul className="mt-12 divide-y-2 divide-line border-y-2 border-line">
         {PRIMARY_SOURCES.map(([name, url]) => (
-          <li key={url} className="py-[22px]">
+          <li key={url} className="py-7">
             <p className="text-[46px] font-bold tracking-[-0.01em]">{name}</p>
             <p className="text-[34px] text-soft">{url.replace('https://', '')}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-auto text-[34px] leading-[1.35] font-semibold">{ENERGY.closing}</p>
+      <p className="mt-auto text-[34px] leading-[1.35] font-semibold">{ENERGY.stage}</p>
       <p className="mt-3 text-[28px] leading-[1.35] text-soft">{DISCLAIMER}</p>
     </Slide>
   )

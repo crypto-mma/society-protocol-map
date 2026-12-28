@@ -27,14 +27,14 @@ export function SplitScreen({ onNext }: { onNext: () => void }) {
 
   return (
     <>
-      <h1 tabIndex={-1} className="text-[26px] leading-[1.2] font-bold tracking-[-0.015em] md:text-[35px]">
+      <h1 tabIndex={-1} className="text-[24px] leading-[1.2] font-bold tracking-[-0.015em] md:text-[35px]">
         {SPLIT.title}
       </h1>
-      <p className="mt-2.5 text-[16px] leading-6 text-soft md:mt-2 md:text-[16px]">{SPLIT.sub}</p>
+      <p className="mt-2 text-[15px] leading-[22px] text-soft md:text-[16px]">{SPLIT.sub}</p>
 
       <YearLine />
 
-      <div className="mt-3 grid gap-2.5 md:mt-3 md:grid-cols-2 md:gap-6">
+      <div className="mt-2.5 grid gap-2 md:mt-3 md:grid-cols-2 md:gap-6">
         <SideCard side="live" open={open === 'live'} onOpen={() => setOpen('live')} />
         <SideCard side="planned" open={open === 'planned'} onOpen={() => setOpen('planned')} />
       </div>
@@ -78,7 +78,7 @@ function SideCard({ side, open, onOpen }: { side: Side; open: boolean; onOpen: (
     <section
       aria-label={copy.label}
       data-side={side}
-      className={`rounded-card border-2 p-3.5 md:flex md:flex-col md:p-5 ${card}`}
+      className={`rounded-card border-2 px-3.5 py-3 md:flex md:flex-col md:p-5 ${card}`}
     >
       <h2 className="max-md:hidden">{heading}</h2>
       <h2 className="md:hidden">
@@ -87,24 +87,29 @@ function SideCard({ side, open, onOpen }: { side: Side; open: boolean; onOpen: (
           aria-expanded={open}
           aria-controls={`${side}-details`}
           onClick={onOpen}
-          className="flex w-full items-center justify-between gap-2 text-left"
+          className="relative w-full text-left"
         >
-          <span>{heading}</span>
-          {!open && <ChevronDown className={`size-6 shrink-0 ${text}`} />}
+          {heading}
+          {!open && (
+            <span className={`absolute inset-y-0 right-0 flex flex-col items-end justify-between text-[13px] font-bold ${text}`}>
+              Tap to open
+              <ChevronDown className="size-6" />
+            </span>
+          )}
         </button>
       </h2>
 
       <div id={`${side}-details`} className={`${open ? '' : 'max-md:hidden'} md:flex md:flex-1 md:flex-col`}>
-        <Diagram className="mt-3 w-full max-md:mx-auto max-md:max-w-[272px] md:mt-3" />
+        <Diagram className="mt-2 w-full max-md:mx-auto max-md:max-w-[256px] md:mt-3" />
         <ul className="mt-2.5 space-y-1.5 md:mt-3.5 md:space-y-2">
           {copy.items.map(([name, detail]) => (
-            <li key={name} className="text-[15px] leading-[1.4] md:text-[16px]">
+            <li key={name} className="text-[14px] leading-[1.38] md:text-[15px]">
               <span className="block font-bold">{name}</span>
               <span className="block text-soft">{detail}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex gap-2 md:mt-auto md:pt-4">
+        <div className="mt-2 flex gap-2 md:mt-auto md:pt-4">
           {copy.links.map(([label, url]) => (
             <a
               key={url}

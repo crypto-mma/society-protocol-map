@@ -22,7 +22,7 @@ export function EnergyScreen() {
       </p>
       <h1
         tabIndex={-1}
-        className="mt-2.5 text-[23px] leading-[1.2] font-bold tracking-[-0.015em] md:mt-3 md:text-[33px]"
+        className="mt-2.5 text-[22px] leading-[1.2] font-bold tracking-[-0.015em] md:mt-3 md:text-[33px]"
       >
         {ENERGY.title}
       </h1>
@@ -30,13 +30,13 @@ export function EnergyScreen() {
 
       <section
         aria-label="Energy demo"
-        className="mt-3 rounded-card border border-line bg-card p-3 md:mt-5 md:grid md:grid-cols-2 md:items-center md:gap-10 md:p-7"
+        className="mt-2 rounded-card border border-line bg-card p-3 md:mt-5 md:grid md:grid-cols-2 md:items-center md:gap-10 md:p-7"
       >
         <div className="flex items-center gap-4 md:gap-6">
           <EnergyRing shares={demo.shares} className="w-[148px] shrink-0 md:w-[232px]" />
           <dl className="flex-1 divide-y divide-line">
             {MEMBERS.map((member) => (
-              <div key={member} className="py-1.5 md:py-2.5">
+              <div key={member} className="py-1 md:py-2.5">
                 <dt className="flex items-center gap-2 text-[15px] text-soft">
                   <span className="size-3 rounded-[3px]" style={{ background: MEMBER_COLOR[member] }} />
                   {MEMBER_NAMES[member]}
@@ -88,12 +88,14 @@ export function EnergyScreen() {
           >
             <Undo className="size-4" /> Reset to 34 / 33 / 33
           </button>
+          <p className="text-[14px] leading-5 text-soft">{ENERGY.madeUp}</p>
         </div>
       </section>
 
-      <p className="mt-2 text-[14px] text-soft">{ENERGY.madeUp}</p>
-      <div className="mt-4 border-t border-line pt-4 md:mt-3 md:pt-3">
-        <p className="text-[16px] leading-6 font-semibold">{ENERGY.closing}</p>
+      <div className="mt-4 md:mt-5">
+        <p className="text-[16px] leading-6 font-semibold">
+          {ENERGY.stage} {ENERGY.invite}
+        </p>
         <ul className="mt-1 grid grid-cols-2 md:flex md:gap-8">
           {PRIMARY_SOURCES.map(([name, url]) => (
             <li key={url}>

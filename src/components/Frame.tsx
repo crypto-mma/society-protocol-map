@@ -74,8 +74,9 @@ export function PrimaryButton({
 }
 
 /**
- * Desktop shows Previous / Next beside the screen's own button. On a phone the
- * screen's main button moves down here, so the thumb finds one forward action.
+ * On a desktop each screen has its own forward button, so this bar only goes back
+ * or starts over. On a phone the screen's main button moves down here, so the
+ * thumb finds one forward action.
  */
 export function BottomBar({
   step,
@@ -90,7 +91,7 @@ export function BottomBar({
   const quiet =
     'flex h-12 items-center gap-2 rounded-xl border border-[#cfccc2] bg-card px-4 text-[15px] font-semibold hover:border-ink disabled:invisible'
   return (
-    <nav aria-label="Previous and next" className="sticky bottom-0 z-10 border-t border-line bg-paper">
+    <nav aria-label="Move between screens" className="sticky bottom-0 z-10 border-t border-line bg-paper">
       <div className="mx-auto hidden max-w-[880px] grid-cols-[1fr_auto_1fr] items-center py-2.5 md:grid">
         <button type="button" className={`${quiet} justify-self-start`} disabled={step === 0} onClick={() => onStep(step - 1)}>
           <ArrowLeft /> Previous
@@ -98,9 +99,11 @@ export function BottomBar({
         <span className="text-[15px] text-soft tabular-nums">
           {step + 1} of {STEPS.length}
         </span>
-        <button type="button" className={`${quiet} justify-self-end`} disabled={last} onClick={() => onStep(step + 1)}>
-          Next <ArrowRight />
-        </button>
+        {last && (
+          <button type="button" className={`${quiet} justify-self-end`} onClick={() => onStep(0)}>
+            Start over
+          </button>
+        )}
       </div>
       <div className="flex gap-2 px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] md:hidden">
         {step > 0 && (

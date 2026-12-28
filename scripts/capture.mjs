@@ -59,7 +59,7 @@ async function captureApp(url, name, viewport) {
   await page.evaluate(() => document.fonts.ready)
 
   await inspect(page, name, 1)
-  await testRecordToggle(page)
+  await testRecordToggle(page, name)
   await page.getByRole('button', { name: 'See what is live today vs. planned next' }).click()
 
   await inspect(page, name, 2)
@@ -70,6 +70,9 @@ async function captureApp(url, name, viewport) {
   await testEnergy(page, name)
   await testSources(page, name)
   if (!mobile) await testArrowKeys(page)
+  await page.getByRole('button', { name: 'Start over' }).click()
+  await waitForStep(page, 1)
+  assert.equal(await page.getByRole('button', { name: 'Next', exact: true }).count(), 0, 'one forward button per screen')
   await page.context().close()
 }
 
@@ -78,7 +81,8 @@ async function inspect(page, name, step) {
   await waitForStep(page, step)
   await page.mouse.move(0, 0)
   await settle(page)
-  await checkLayout(page, `${name} screen ${step}`)
+  // Only the phone's Energy screen may scroll, and only to its closing links.
+  await checkLayout(page, `${name} screen ${step}`, { fits: !(name === 'mobile' && step === 3) })
   await page.screenshot({ path: `exports/captures/${name}-step-${step}.png` })
 }
 
@@ -91,7 +95,7 @@ async function settle(page) {
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))))
 }
 
-async function checkLayout(page, where) {
+async function checkLayout(page, where, { fits = false } = {}) {
   const found = await page.evaluate(() => {
     const root = document.documentElement
     const visible = (el) => el.checkVisibility() && el.getBoundingClientRect().width > 0
@@ -112,6 +116,7 @@ async function checkLayout(page, where) {
     }
   })
   assert(found.scrollWidth <= found.clientWidth, `${where}: scrollWidth ${found.scrollWidth} > ${found.clientWidth}`)
+  if (fits) assert(found.scrollHeight <= found.clientHeight, `${where}: scrolls ${found.scrollHeight - found.clientHeight}px`)
   assert.deepEqual(found.outside, [], `${where}: elements outside the viewport`)
   assert.deepEqual(found.smallTargets, [], `${where}: touch targets under 48px`)
   assert.deepEqual(violations(found.text, [...SAFETY_RULES, ...CLAIM_RULES]), [], `${where}: rendered text`)
@@ -120,11 +125,13 @@ async function checkLayout(page, where) {
   )
 }
 
-async function testRecordToggle(page) {
+async function testRecordToggle(page, name) {
   const diagram = page.locator('main svg[role=img]')
   const before = await diagram.getAttribute('aria-label')
   await page.getByRole('button', { name: 'One Shared Record' }).click()
   assert.notEqual(await diagram.getAttribute('aria-label'), before, 'the record toggle must change the diagram')
+  await settle(page)
+  await checkLayout(page, `${name} screen 1, shared record`, { fits: true })
 }
 
 async function testFoldedCards(page) {
@@ -146,6 +153,9 @@ async function readShares(page) {
 }
 
 async function testEnergy(page, name) {
+  const notice = await page.getByText('Members and amounts are made up for this demo.').boundingBox()
+  const bar = await page.getByRole('navigation', { name: 'Move between screens' }).boundingBox()
+  assert(notice.y + notice.height <= bar.y, `${name}: the made-up notice must show without scrolling`)
   const press = (label) => page.getByRole('button', { name: label }).click()
   const [work, trade, inactive] = ['Maya finishes useful work', 'Sam trades Energy to Lee', 'Lee stays inactive']
   const path = [await readShares(page)]

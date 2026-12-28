@@ -16,9 +16,16 @@ export const LINKS = {
 export const STEPS = ['Problem', 'Today vs Next', 'Energy Demo'] as const
 
 export const DEFINITION = {
-  lead: 'Society Protocol is open-source software for communities to keep one shared record of rules, work, and ownership,',
+  lead: 'Society Protocol is an open-source project aiming to give communities one shared record of rules, work, and ownership,',
   tail: 'so no middleman can quietly change the game.',
+  slideNote: 'Long-term Web4 goal (2027-2034). See what is live today on slide 3.',
 }
+
+/** Shown on screen 1 from the start, so nobody takes the shared record for a finished product. */
+export const STATUS = {
+  live: ['Live today:', 'Web3 Outpost on Ethereum'],
+  planned: ['Planned 2027-\u20602034:', 'shared Web4 record'],
+} as const
 
 export const PROBLEM = {
   sub: 'Today, every group relies on scattered records held by platforms, banks, or admins. Whoever holds the ledger controls the rules.',
@@ -37,16 +44,19 @@ export const PROBLEM = {
 } as const
 
 export const SPLIT = {
-  title: 'What exists today vs. what is still being built',
+  title: 'What exists today vs. what is planned next',
   sub: "Society Protocol is a multi-year project. Start by separating today's Ethereum app from the long-\u2060term Web4 vision.",
   cta: 'Try how Energy flows inside 100%',
   live: {
     label: 'LIVE TODAY · 2026',
     title: 'Web3 Outpost (on Ethereum)',
     items: [
-      ['Persistent accounts', 'Create a permanent on-chain profile.'],
-      ['Verifiable badges', 'Non-transferable proof of roles and work.'],
-      ['Early communities and SPEC', 'Join early groups. SPEC token votes give feedback, not final decisions.'],
+      ['Persistent accounts', 'Create a permanent on-chain profile with an Ethereum wallet (small gas fee).'],
+      [
+        'Verifiable badges',
+        'Proof of roles and work. Non-transferable by default, while community badges can set custom rules.',
+      ],
+      ['Early communities', 'Join early groups and organize on the Outpost.'],
     ],
     links: [
       ['Open Web3 Outpost', LINKS.app],
@@ -74,8 +84,10 @@ export const ENERGY = {
   sub: 'Members can hold and trade Energy like a currency. Instead of printing new tokens, every action or trade moves shares inside the same 100% pie.',
   start: 'Press a button. Watch the shares move while the total stays at 100%.',
   madeUp: 'Members and amounts are made up for this demo.',
-  closing:
-    'Early stage, big ambition. Read the whitepaper, forum debates, and open-source code yourself.',
+  slideMadeUp:
+    'Illustrative numbers only: Maya (M), Sam (S), and Lee (L) are made-\u2060up members starting at 34%, 33%, and 33%. Each example resets from there.',
+  stage: 'Early stage, big ambition.',
+  invite: 'Read the whitepaper, forum debates, and open-source code yourself.',
 } as const
 
 export const MEMBER_NAMES: Record<Member, string> = { maya: 'Maya', sam: 'Sam', lee: 'Lee' }
@@ -83,7 +95,7 @@ export const MEMBER_NAMES: Record<Member, string> = { maya: 'Maya', sam: 'Sam', 
 export const ACTION_COPY: Record<Action, { button: string; result: string; empty: string }> = {
   work: {
     button: 'Maya finishes useful work',
-    result: 'Community rules (Value Functions) shift Energy toward verified work.',
+    result: 'Community rules (Value Functions) shift Energy toward contributions the rules reward.',
     empty: 'Maya already holds all of it, so nothing moved.',
   },
   trade: {
@@ -98,6 +110,11 @@ export const ACTION_COPY: Record<Action, { button: string; result: string; empty
   },
 }
 
+export const SOURCES_SLIDE = {
+  title: 'Now check the facts',
+  sub: 'Read the official sources below and verify the claims yourself.',
+} as const
+
 export const PRIMARY_SOURCES = [
   ['Whitepaper', LINKS.whitepaper],
   ['Docs', LINKS.docs],
@@ -108,7 +125,7 @@ export const PRIMARY_SOURCES = [
 export const SOURCE_LIST = [
   ['Whitepaper', 'The shared record idea, fixed Energy supply, and the Linux comparison.', LINKS.whitepaper],
   ['Roadmap', 'Every planned date used here, 2027 to 2034.', LINKS.roadmap],
-  ['Docs', 'Accounts, badges, and what SPEC votes can and cannot do.', LINKS.docs],
+  ['Docs', 'How accounts, badges, and communities work on the Outpost.', LINKS.docs],
   ['Web3 Outpost', 'The app that is live on Ethereum today.', LINKS.app],
   ['Handbook Specs', 'Each of the 9 Value Functions in detail.', LINKS.specs],
   ['Founder reply on Energy', 'Forum topic 121: members can hold Energy and trade it.', LINKS.energyReply],
